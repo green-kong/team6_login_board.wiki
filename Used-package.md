@@ -1,0 +1,6 @@
+- express
+- express-session
+- memorystore
+- mysql2
+- nunjucks
+- dotenv
