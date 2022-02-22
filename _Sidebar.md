@@ -14,4 +14,6 @@
 ## Daily log
 
 - [0222 화](https://github.com/green-kong/team6_login_board/wiki/0222-%ED%99%94)
-- [0222 화]
+- [0223 수](https://github.com/green-kong/team6_login_board/wiki/0223-%EC%88%98)
+- [0224 목](https://github.com/green-kong/team6_login_board/wiki/0224-%EB%AA%A9)
+- [0225 금](https://github.com/green-kong/team6_login_board/wiki/0225-%EA%B8%88)
