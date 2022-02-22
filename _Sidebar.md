@@ -13,4 +13,4 @@
 
 ## Daily log
 
-- [0222 화]()
+- [0222 화](https://github.com/green-kong/team6_login_board/wiki/0222-%ED%99%94)
