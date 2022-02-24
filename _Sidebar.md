@@ -10,6 +10,7 @@
 - [업무분담](https://github.com/green-kong/team6_login_board/wiki/%EC%97%85%EB%AC%B4%EB%B6%84%EB%8B%B4)
 - [API 설계](https://github.com/green-kong/team6_login_board/wiki/API-%EC%84%A4%EA%B3%84)
 - [Used package](https://github.com/green-kong/team6_login_board/wiki/Used-package)
+- [변수정리] 
 
 ## Daily log
 
