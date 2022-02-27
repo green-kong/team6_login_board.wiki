@@ -1,89 +1,154 @@
 ## 메인페이지
 
 - GET /
+    - 로그인 안돼있으면 → 아무것도 안띄움
+    - 일반 사용자 로그인 되어있으면 → {{사용자닉네임}}님 환영합니다.
+    - admin 계정 로그인 되어있으면 → 관리자님 환영합니다.
 
 ## user
 
-- GET join
-- POST join
-  - 아이디 userid
-  - 비밀번호 userpw
-  - 이름 username
-  - 닉네임 useralias
-  - 생년월일 userBirthYear, userBirthMonth, userBirthDay
-  - 이메일 useremail
-  - 성별 usergender
-  - 핸드폰번호 usermobile1, usermobile2, usermobile3
-  - 집번호 usertel1, usertel2, usertel3
 - GET login
+    - 로그인 페이지 렌더링
+        - 사용자 로그인 되어있으면 → 이미 로그인 되어있습니다.
+        - 관리자 로그인 되어있으면 → 로그아웃 후 이용가능합니다.
+
 - POST login
-  - 아이디 userid
-  - 비번 userpw
+    1. 입력된 아이디와 비밀번호 일치하는 계정 있는지 디비 확인 
+        1. 관리자계정인지 확인 → 관리자 계정이면 관리자페이지에서 로그인하세요
+        2. 정지된 계정인지 확인 → 정지된 계정이면 사용이 정지된 회원입니다.
+        3. 다 통과되면 로그인 성공! 후 메인페이지로
+    
+- GET join
+    - 로그인 페이지 랜더링
+        - 사용자 로그인 되어있으면 → 로그아웃 후 이용가능합니다.
+    
+- POST join
+    - 입력된 정보 다듬어서 데이터베이스에 입력
+    
 - GET profile
+    - 프로필 페이지 랜더링
+        - 사용자 로그인 되어있으면 → 이미 로그인 되어있습니다.
+        - 관리자 로그인 되어있으면 → 로그아웃 후 이용가능합니다.
 - POST profile
-  - 비밀번호 userpw
-  - 닉네임 useralias
-  - 생년월일 userBirthYear, userBirthMonth, userBirthDay
-  - 이메일 useremail
-  - 성별 usergender
-  - 핸드폰번호 usermobile1, usermobile2, usermobile3
-  - 집번호 usertel1, usertel2, usertel3
+    - 입력된 정보들 다듬어서 데이터베이스 변경
+    
 - GET quit
-  - url 에 쿼리스트링으로 할거임ㅇㅋ?
-  ```html
-  <a href="/user/quit?user_id=??">회원탈퇴</a>
-  ```
-  - user_id
+    - 로그인된 사용자의 정보 데이터베이스에서 지운 후
+        
+        로그아웃 
+        
 
 ## board
 
 - GET list
+    - 로그인 되지 않은 사용자도 사용 가능
+    - board테이블과 user테이블 Join해서  최신글 부터 화면에 10개랜더.
+    - request query 로 입력된 페이지에 따라 랜더링 되는 데이터 베이스 변경
+    
+     
+    
 - GET write
+    - 로그인 되지 않은 사용자 → 로그인 후 이용가능합니다.
+    - 로그인 되어있는 사용자의 닉네임 자동으로 입력 됨
+    
 - POST write
-  - req.body.??
-  - 제목 subject
-  - 글쓴이 author
-  - 내용 content
+    - 입력된 데이터 다듬어서 데이터베이스에 저장
+    - 저장 후 뷰페이지로 이동
+    
 - GET view
-  - url 쿼리스트링으로 보낼거임
-  - req.query.??
-  - /board/view?\_id=??
-  - \_id
+    - 로그인 되지 않은 사용자도 접근 가능
+    - request query를 통해 전달된 값(index)을 통해 일치하는 데이터를
+        
+        데이터베이스에서 찾아서 데이터 전달
+        
+    - 목록 버튼 누르면 해당 글이 잇던 페이지로 이동
+        
+        
 - GET edit
-  - url 쿼리스트링으로 보낼거임
-  - req.query.??
-  - /board/edit?\_id=??
-  - \_id
+    - 로그인된 사용자와 해당 글의 작성자가 일치하지 않으면  → 본인이 작성한 글만 수정가능합니다.
+    - request query를 통해 전달된 값(index)을 통해 일치하는 데이터를
+        
+        데이터베이스에서 찾아서 데이터 전달
+        
 - POST edit
-  - req.body.??
-  - 제목 subject
-  - 글쓴이 author
-  - 내용 content
-- POST delete
-  - 글번호 board_id
+    - 입력된 정보 다듬에서 데이터베이스에서 데이터 수정
+    - 수정후 뷰페이지로 이동
+    
+- GET delete
+    - request query를 통해 전달된 값(index)을 통해 일치하는 데이터를
+        
+        데이터베이스에서 찾아서 데이터 삭제
+        
+    - 데이터 삭제 후 리스트페이지로 이동
 
 ## admin
 
 - GET /
+    - 관리자 로그인 페이지
+    - 일반 사용자 접근 시 → 접근할 수 없는 페이지 입니다.
 - POST /
-  - 아이디 adminid
-  - 비밀번호 adminpw
+    - 데이터베이스에서 입력된 정보와 일치하는 데이터가 있는지 확인
+        - 없으면 → 존재하지 않는 계정입니다.
+        - 일치하는 데이터가 일반사용자라면 → 접근할수 없습니다.
+        - 일치하는 데이터가 관리자라면 → 로그인성공 후 메인페이지로 이동
+        
 - GET user
+    - 데이터 베이스에서 유저정보를 불러옴
+    - request query를 통해 전달된 page를 이용해 10개씩 전달
+    
 - GET user/edit
-  - url 쿼리스트링
-  - /admin/user/edit?user_id=??
-  - user_id
-  - req.query
+    - request query 를 통해 전달된 _id 를 이용해 해당 데이터의 정보를 전달
+    
 - POST user/edit
-  - 등급 level
-  - 계정상태 isActive
-  - 닉네임 useralias
-  - 생년월일 userBirthYear, userBirthMonth, userBirthDay
-  - 이메일 useremail
-  - 성별 usergender
-  - 핸드폰번호 usermobile1, usermobile2, usermobile3
-  - 집번호 usertel1, usertel2, usertel3
+    - 입력된 정보를 다듬고 데이터베이스에서 해당 데이터 수정
+    - 수정 후 user페이지로 이동
+    
 - GET board
-- POST board
-  - req.body.??
-  - board_id
+    - 데이터베이스에서 글목록 데이터를 request query를 통해 전달된 page를 이용해 10개씩 전달.
+        
+        
+- GET board/delete
+    - request query를 통해 전달된 _id를 통해 해당하는 데이터 데이터베이스에서 삭제
+    
+
+# REPLY
+
+- GET read
+    - 열려있는 뷰페이지를 확인후, 해당글에 달려잇는 댓글 목록들을
+        
+        request query를 통해 전달된 page를 이용해 데이터 5개씩 전달.
+        
+    - 더이상 전달할 데이터가 없으면 false 를 전달함
+    - 최신에 작성된 댓글이 맨 위에 위치하게 정렬함
+
+- POST create
+    - 입력된 데이터를 데이터베이스 저장하고,
+    - 입력된 데이터를 포함한 최근에 저장된 5개의 데이터를 전달
+    
+- GET edit
+    - 관리자가 로그인 되어 있는지 확인
+        - → 관리자 로그인이면 확인용 데이터 전달(사용가능)
+        
+        - → 관리자로그인이 아니면
+            - 일반사용자 로그인 되어있는지 확인
+                - → 안돼 있으면 로그인 후 이용 가능합니다.(사용 불가)
+                
+                - → 댓글 작성자와 로그인 된 사용자 비교
+                    - →일치하면 확인용 데이터 전달(사용가능)
+                    - →일치하지 않으면 본인이 작성한 댓글만 수정가능합니다(사용불가)
+
+- POST edit
+    - 입력된 데이터 다듬어서 데이터 베이스에 저장.
+    - 수정된 데이터 전달
+    
+- POST delete
+    - 관리자가 로그인 되어 있는지 확인
+        - → 관리자 로그인이면 확인용 데이터 전달(사용가능)
+        
+        - → 관리자로그인이 아니면
+            - 일반사용자 로그인 되어있는지 확인
+                - → 안돼 있으면 로그인 후 이용 가능합니다.(사용 불가)
+                
+                - → 댓글 작성자와 로그인 된 사용자 비교
+                    - →일치하면 확인용 데이터 전달(사용가능)
+                    - →일치하지 않으면 본인이 작성한 댓글만 삭제가능합니다(사용불가)
