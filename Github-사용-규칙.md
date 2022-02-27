@@ -6,7 +6,7 @@
 - style: 코드 스타일 변경(오타 수정 포함)
 - design: 사용자 UI 디자인 변경(CSS)
 
-## master branch merge 금지!!
+## master branch push 금지!!
 
 - 직접 master branch push X (즉결처형 예정)
 - pull request 날리기
