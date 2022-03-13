@@ -5,7 +5,13 @@
 - [업무분담](https://github.com/green-kong/team6_login_board/wiki/%EC%97%85%EB%AC%B4%EB%B6%84%EB%8B%B4)
 - [API 설계](https://github.com/green-kong/team6_login_board/wiki/API-%EC%84%A4%EA%B3%84)
 - [Used package](https://github.com/green-kong/team6_login_board/wiki/Used-package)
-- [변수정리](https://github.com/green-kong/team6_login_board/wiki/%EB%B3%80%EC%88%98%EC%A0%95%EB%A6%AC) 
+- [변수정리](https://github.com/green-kong/team6_login_board/wiki/%EB%B3%80%EC%88%98%EC%A0%95%EB%A6%AC)
+
+## Plan
+
+- [Github 사용 규칙](https://github.com/green-kong/team6_login_board/wiki/%08Github-%EC%82%AC%EC%9A%A9-%EA%B7%9C%EC%B9%99)
+
+- [Coding convention](https://github.com/green-kong/team6_login_board/wiki/Coding-convention)
 
 ## Daily log
 
