@@ -10,7 +10,6 @@
 ## Plan
 
 - [Github 사용 규칙](https://github.com/green-kong/team6_login_board/wiki/%08Github-%EC%82%AC%EC%9A%A9-%EA%B7%9C%EC%B9%99)
-
 - [Coding convention](https://github.com/green-kong/team6_login_board/wiki/Coding-convention)
 
 ## Daily log
